@@ -1,9 +1,7 @@
-'use client';
+"use client";
 
-import useSWR from 'swr';
-import { getPokemon } from './data';
-
-// let renderCounter = 0;
+import useSWR from "swr";
+import { getPokemon } from "./data";
 
 export function Pokemon() {
   const { data } = useSWR("pikachu", getPokemon, {
@@ -14,11 +12,7 @@ export function Pokemon() {
   // component via `fallback`, there's no need to
   // handle the loading state here.
   // To make TypeScript happy, let's add a guard.
-  if (
-    !data
-    // || renderCounter < 5
-  )
-    throw new Error('Data must be available.');
+  if (!data) throw new Error("Data must be available.");
 
   return (
     <div>
